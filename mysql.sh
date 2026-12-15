@@ -50,8 +50,8 @@ then
     mysql_secure_installation --set-root-pass ExpenseApp@1
     VALIDATE $? "setting up root password"
 else
-    echo "MYSQL root password is already setup..$Y SKIPPING $N" | tee -a $LOG_FILE
-    VALIDATE $? "Setting up root password"
+    echo -e "MYSQL root password is already setup..$Y SKIPPING $N" | tee -a $LOG_FILE
+    
 fi
 
 
