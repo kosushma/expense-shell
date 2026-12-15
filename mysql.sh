@@ -43,7 +43,15 @@ VALIDATE $? "Enabling mysql server"
 systemctl start mysqld &>>$LOG_FILE
 VALIDATE $? "Started mysql server"
 
-mysql_secure_installation --set-root-pass ExpenseApp@1 &>>$LOG_FILE
-VALIDATE $? "Setting up root password"
+mysql -h mysql.daws81s.online -u root -pExpenseApp@1 -e 'show databese' &>>$LOG_FILE
+if [ $? -ne 0 ]
+then
+    echo "MYSQL password is not set up, setting up now" &>>$LOG_FILE
+    mysql_secure_installation --set-root-pass ExpenseApp@1
+    VALIDATE $? "setting up root password"
+else
+    echo "MYSQL root password is already setup..$Y SKIPPING $N" | tee -a $LOG_FILE
+    VALIDATE $? "Setting up root password"
+fi
 
 
