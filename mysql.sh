@@ -43,7 +43,7 @@ VALIDATE $? "Enabling mysql server"
 systemctl start mysqld &>>$LOG_FILE
 VALIDATE $? "Started mysql server"
 
-mysql -h mysql.daws81s.online -u root -pExpenseApp@1 -e 'show databese' &>>$LOG_FILE
+mysql -h mysql.daws81s.online -u root -pExpenseApp@1 -e 'show databese;' &>>$LOG_FILE
 if [ $? -ne 0 ]
 then
     echo "MYSQL password is not set up, setting up now" &>>$LOG_FILE
